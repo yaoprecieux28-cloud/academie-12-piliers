@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123653">
+  <meta name="description" content="Parcours d'étude des 12 piliers du fonctionnement d'un pays.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Académie des 12 Piliers</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">12</span><div><strong>ACADÉMIE</strong><small>DES 12 PILIERS</small></div></div>
+    <button id="menuBtn" class="menu-btn" aria-label="Ouvrir le menu">☰</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PARCOURS DE FORMATION · 36 MOIS</p>
+      <h1>Comprendre comment fonctionne un pays.</h1>
+      <p>Explore les institutions, les ressources et les politiques publiques qui façonnent les nations.</p>
+      <div class="hero-stats"><div><b>12</b><span>piliers</span></div><div><b>36</b><span>mois</span></div><div><b>2 h</b><span>par jour</span></div></div>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">TON PROGRAMME</p><h2>Les 12 piliers</h2></div><span class="counter" id="progressText">0 / 12 étudiés</span></section>
+    <section id="pillars" class="pillar-grid" aria-live="polite"></section>
+    <section class="study-card">
+      <div><p class="eyebrow">RYTHME CONSEILLÉ</p><h2>2 heures par jour</h2><p>30 min de cours · 30 min d'approfondissement · 30 min d'étude de cas · 30 min d'exercices.</p></div>
+      <div class="study-icon">◷</div>
+    </section>
+    <footer>Académie des 12 Piliers <span>·</span> Apprendre, comparer, comprendre.</footer>
+  </main>
+  <dialog id="lessonDialog"><button class="close" id="closeDialog">✕</button><p class="eyebrow">FICHE DU PILIER</p><h2 id="dialogTitle"></h2><p id="dialogDesc"></p><h3>Parcours d'étude</h3><ol><li>Définition et histoire du domaine</li><li>Concepts et mécanismes essentiels</li><li>Institutions, acteurs et financement</li><li>Défis contemporains et études de cas</li><li>Comparaison internationale et solutions</li></ol><button id="markDone" class="primary">Marquer comme étudié</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
