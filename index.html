@@ -3,33 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#123653">
-  <meta name="description" content="Parcours d'étude des 12 piliers du fonctionnement d'un pays.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
   <title>Académie des 12 Piliers</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0B1F33">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">12</span><div><strong>ACADÉMIE</strong><small>DES 12 PILIERS</small></div></div>
-    <button id="menuBtn" class="menu-btn" aria-label="Ouvrir le menu">☰</button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">12</span>
+      <div><strong>ACADÉMIE</strong><br><small>DES 12 PILIERS</small></div>
+    </a>
+    <button id="openDrawer" class="menu-btn" type="button" aria-label="Menu">☰</button>
   </header>
-  <main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Navigation</strong>
+      <button id="closeDrawer" class="menu-btn" type="button">✕</button>
+    </div>
+    <p id="drawerStats" style="font-size:13px;margin:10px 0 0"></p>
+    <nav id="drawerNav"></nav>
+  </aside>
+
+  <main class="container">
     <section class="hero">
-      <p class="eyebrow">PARCOURS DE FORMATION · 36 MOIS</p>
-      <h1>Comprendre comment fonctionne un pays.</h1>
-      <p>Explore les institutions, les ressources et les politiques publiques qui façonnent les nations.</p>
-      <div class="hero-stats"><div><b>12</b><span>piliers</span></div><div><b>36</b><span>mois</span></div><div><b>2 h</b><span>par jour</span></div></div>
+      <h1>Comprendre comment un pays se construit</h1>
+      <p>L’Académie des 12 Piliers propose un parcours pour étudier les institutions, l’économie, le droit et les grands domaines de la vie collective, à votre rythme.</p>
+      <a class="btn btn-gold" href="piliers.html">Commencer le parcours</a>
     </section>
-    <section class="section-head"><div><p class="eyebrow">TON PROGRAMME</p><h2>Les 12 piliers</h2></div><span class="counter" id="progressText">0 / 12 étudiés</span></section>
-    <section id="pillars" class="pillar-grid" aria-live="polite"></section>
-    <section class="study-card">
-      <div><p class="eyebrow">RYTHME CONSEILLÉ</p><h2>2 heures par jour</h2><p>30 min de cours · 30 min d'approfondissement · 30 min d'étude de cas · 30 min d'exercices.</p></div>
-      <div class="study-icon">◷</div>
-    </section>
-    <footer>Académie des 12 Piliers <span>·</span> Apprendre, comparer, comprendre.</footer>
+    <section class="bloc"><h2>Comment ça marche</h2><ol><li>Choisissez un pilier.</li><li>Lisez le cours.</li><li>Validez avec le quiz.</li></ol></section>
+    <section class="bloc"><h2>Ce qui est disponible</h2><p>Les 60 cours sont disponibles. Version 1 : contenus d’introduction, en cours de vérification. Recoupez les faits avec les textes officiels.</p></section>
   </main>
-  <dialog id="lessonDialog"><button class="close" id="closeDialog">✕</button><p class="eyebrow">FICHE DU PILIER</p><h2 id="dialogTitle"></h2><p id="dialogDesc"></p><h3>Parcours d'étude</h3><ol><li>Définition et histoire du domaine</li><li>Concepts et mécanismes essentiels</li><li>Institutions, acteurs et financement</li><li>Défis contemporains et études de cas</li><li>Comparaison internationale et solutions</li></ol><button id="markDone" class="primary">Marquer comme étudié</button></dialog>
+
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+  </script>
 </body>
 </html>

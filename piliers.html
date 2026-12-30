@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Les piliers · Académie des 12 Piliers</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0B1F33">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">12</span>
+      <div><strong>ACADÉMIE</strong><br><small>DES 12 PILIERS</small></div>
+    </a>
+    <button id="openDrawer" class="menu-btn" type="button" aria-label="Menu">☰</button>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Navigation</strong>
+      <button id="closeDrawer" class="menu-btn" type="button">✕</button>
+    </div>
+    <p id="drawerStats" style="font-size:13px;margin:10px 0 0"></p>
+    <nav id="drawerNav"></nav>
+  </aside>
+
+  <main class="container">
+    <h1 class="title-frame-turquoise">Académie des 12 Piliers</h1>
+    <p>Parcours structuré en 12 piliers, 60 leçons modulaires et quiz évalués avec sauvegarde locale.</p>
+    <section id="pillarsGrid" class="grid-pillars"></section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const grid = document.getElementById("pillarsGrid");
+    grid.innerHTML = PILIERS.map((title, idx) => {
+      const num = idx + 1;
+      return `
+        <article class="card">
+          <h3>Pilier ${pad2(num)} · ${title}</h3>
+          <p>5 leçons progressives et quiz associés.</p>
+          <a class="btn" href="pilier.html?pilier=${num}">Ouvrir le pilier</a>
+        </article>
+      `;
+    }).join("");
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

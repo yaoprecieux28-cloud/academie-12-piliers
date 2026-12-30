@@ -1,1 +1,20 @@
-{"name":"Académie des 12 Piliers","short_name":"12 Piliers","start_url":"./","display":"standalone","background_color":"#f5f8fb","theme_color":"#123653","description":"Parcours de formation sur le fonctionnement des pays."}
+{
+  "name": "Académie des 12 Piliers",
+  "short_name": "12 Piliers",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1F33",
+  "theme_color": "#0B1F33",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

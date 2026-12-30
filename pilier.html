@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pilier · Académie des 12 Piliers</title>
+  <meta name="theme-color" content="#0B1F33">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">12</span>
+      <div><strong>ACADÉMIE</strong><br><small>DES 12 PILIERS</small></div>
+    </a>
+    <button id="openDrawer" class="menu-btn" type="button" aria-label="Menu">☰</button>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Navigation</strong>
+      <button id="closeDrawer" class="menu-btn" type="button">✕</button>
+    </div>
+    <p id="drawerStats" style="font-size:13px;margin:10px 0 0"></p>
+    <nav id="drawerNav"></nav>
+  </aside>
+
+  <main class="container">
+    <h1 id="pillarTitle" class="title-frame-turquoise">Pilier</h1>
+    <p id="pillarIntro"></p>
+    <div id="lessonsList" class="lesson-list"></div>
+    <section id="pillarQuiz" class="quiz-box"></section>
+    <div class="nav-row">
+      <a class="btn" href="piliers.html">← Retour aux 12 piliers</a>
+      <a id="nextPillarLink" class="btn btn-gold" href="#">Pilier suivant →</a>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const pilier = Math.min(12, Math.max(1, Number(params.get("pilier") || 1)));
+    const nom = PILIERS[pilier - 1];
+
+    document.getElementById("pillarTitle").textContent = `Pilier ${pad2(pilier)} · ${nom}`;
+    document.getElementById("pillarIntro").textContent =
+      "Sélectionnez une leçon pour ouvrir la fiche dédiée ou passez directement au quiz de synthèse.";
+
+    const state = getState();
+    document.getElementById("lessonsList").innerHTML = POINTS_TITRES.map((titre, idx) => {
+      const pt = idx + 1;
+      const done = state.completed[`p${pilier}_pt${pt}`] ? "Validée" : "À lire";
+      return `
+        <a class="lesson-link" href="cours.html?pilier=${pilier}&point=${pt}">
+          <span>Leçon ${pt} — ${titre}</span>
+          <span>${done} →</span>
+        </a>
+      `;
+    }).join("");
+
+    const nextP = pilier < 12 ? pilier + 1 : 1;
+    document.getElementById("nextPillarLink").href = `pilier.html?pilier=${nextP}`;
+    renderQuiz("pillarQuiz", pilier, null);
+  </script>
+</body>
+</html>
